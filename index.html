@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns='http://w3.org' xmlns:b='http://google.com' xmlns:data='http://google.com' xmlns:expr='http://google.com'>
+<head>
+    <meta charset='UTF-8' />
+    <meta content='width=device-width, initial-scale=1.0' name='viewport' />
+    <title>U.S. Consumer Verification Portal (2026)</title>
+    
+    <b:skin><![CDATA[
+        :root {
+            --bg-deep: #050814;
+            --bg-card: #0e142a;
+            --border-glow: #1e293b;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-gold: #f59e0b;
+            --btn-blue: #2563eb;
+            --btn-hover: #1d4ed8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-deep) !important; color: var(--text-main) !important; padding: 10px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        .master-wrapper { max-width: 480px; width: 100%; background: var(--bg-card); border: 1px solid #1e293b; border-radius: 20px; padding: 16px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); margin: 10px auto; position: relative; }
+        
+        .portal-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 12px; }
+        .portal-logo { width: 42px; height: 42px; background: linear-gradient(135deg, #1e3a8a, #10b981); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; border: 1px solid #3b82f6; box-shadow: 0 0 10px rgba(59,130,246,0.3); }
+        .header-meta h1 { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; color: #ffffff; }
+        .header-meta p { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+        
+        .center-ad-slot { width: 100%; background: rgba(255,255,255,0.01); border: 1px dashed #1e293b; border-radius: 8px; padding: 8px; text-align: center; font-size: 10px; color: #475569; margin-bottom: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .shopping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+        .product-card { background: rgba(255,255,255,0.01); border: 1px solid #1e293b; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+        .product-image { width: 100%; height: 110px; background-size: cover; background-position: center; border-radius: 8px; border: 1px solid #1e293b; margin-bottom: 8px; }
+        .product-card h3 { font-size: 12px; font-weight: 700; color: #ffffff; line-height: 1.3; margin-bottom: 6px; }
+        
+        .split-code-wrapper { display: flex; align-items: center; justify-content: center; gap: 1px; font-family: monospace; font-size: 11px; font-weight: 700; background: #05070f; padding: 4px; border-radius: 4px; border: 1px solid #1e293b; margin-bottom: 8px; }
+        .code-blurred { filter: blur(4px); background: rgba(255,255,255,0.1); color: transparent; user-select: none; }
+        
+        .card-timer { font-size: 10px; font-weight: 700; color: var(--accent-red); text-align: center; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+        
+        .gateway-trigger { display: block; width: 100%; background: var(--btn-blue); color: white; text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 700; font-size: 11px; text-align: center; transition: all 0.2s; border: 1px solid #3b82f6; box-shadow: 0 4px 10px rgba(37,99,235,0.2); }
+        .gateway-trigger:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+        .referral-multiplier-box { background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 12px; padding: 12px; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 0 10px rgba(245, 158, 11, 0.05); }
+        .ref-icon { font-size: 24px; background: rgba(245, 158, 11, 0.1); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--accent-gold); flex-shrink: 0; animation: bounce 2s infinite; }
+        .ref-details h4 { font-size: 13px; font-weight: 800; color: var(--accent-gold); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .ref-details p { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+
+        .reviews-section { background: rgba(255,255,255,0.01); border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; width: 100%; }
+        .reviews-section h4 { font-size: 11px; font-weight: 800; color: #ffffff; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .review-box { margin-bottom: 8px; border-bottom: 1px dashed #1e293b; padding-bottom: 8px; }
+        .review-box:last-child { margin-bottom: 10px; border-bottom: none; padding-bottom: 0; }
+        .review-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+        .stars { color: #f59e0b; }
+        .review-text { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+        
+        .feedback-callout { font-size: 10px; color: #10b981; margin-bottom: 6px; font-weight: 600; text-align: center; background: rgba(16,185,129,0.04); padding: 5px; border-radius: 4px; }
+        .comment-form { display: flex; gap: 6px; }
+        .comment-input { background: #05070f; border: 1px solid #1e293b; border-radius: 6px; padding: 6px 10px; color: white; font-size: 11px; width: 100%; }
+        .comment-input:focus { outline: none; border-color: #3b82f6; }
+        .submit-comment-btn { background: #1e293b; color: white; border: 1px solid #374151; padding: 0 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        
+        .sticky-scrolling-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); max-width: 480px; width: 100%; height: 55px; background: #070a14; border-top: 1px solid #1e293b; z-index: 9999; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 -10px 25px rgba(0,0,0,0.5); }
+        
+        .institutional-footer { text-align: center; border-top: 1px solid #1e293b; padding-top: 10px; font-size: 10px; color: #475569; margin-top: 10px; }
+        @keyframes beacon { 0% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.6; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    ]]></b:skin>
+</head>
+<body>
+    <b:section id='main-injection-box' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
+            <b:includable id='main'>
+                
+                <div class='master-wrapper'>
+                    <!-- Header -->
+                    <header class='portal-header'>
+                        <div class='portal-logo'>US</div>
+                        <div class='header-meta'>
+                            <h1>National Verification and Allowance Portal</h1>
+                            <p>🔒 Authorized Regional Clearance Database Node (2026)</p>
+                        </div>
+                    </header>
+
+                    <!-- CENTER AD PLACEMENT -->
+                    <div class='center-ad-slot'>
+                        [ Sponsor Content Allocation Node ]
+                    </div>
+
+                    <!-- 2-Column Grid -->
+                    <div class='shopping-grid'>
+                        
+                        <!-- Card 1 -->
+                        <div class='product-card'>
+                            <div class='product-image' style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('https://unsplash.com');"></div>
+                            <h3>$100 Premium Apparel Voucher</h3>
+                            <div class='card-timer'>⏱ Expires: <span class='countdown-clock'>03:00</span></div>
+                            <div class='split-code-wrapper'>
+                                <span>AMZ-CLTH-</span>
+                                <span class='code-blurred'>XXXX</span>
+                            </div>
+                            <a class='gateway-trigger' href='YOUR_CPA_URL_1' target='_blank'>Reveal Code</a>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class='product-card'>
+                            <div class='product-image' style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('https://unsplash.com');"></div>
+                            <h3>$100 Active Footwear Voucher</h3>
+                            <div class='card-timer'>⏱ Expires: <span class='countdown-clock'>03:00</span></div>
+                            <div class='split-code-wrapper'>
+                                <span>AMZ-SHOE-</span>
+                                <span class='code-blurred'>XXXX</span>
+                            </div>
+                            <a class='gateway-trigger' href='YOUR_CPA_URL_2' target='_blank'>Reveal Code</a>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class='product-card'>
